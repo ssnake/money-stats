@@ -1,0 +1,31 @@
+<% content_for :title, "Dashboard | Money Stats" %>
+
+<section class="space-y-6">
+  <h1 class="text-3xl font-semibold">Dashboard</h1>
+  <p class="text-slate-300">Last month overview (<%= @from.to_date %> - <%= @to.to_date %>).</p>
+
+  <div class="grid gap-4 md:grid-cols-2">
+    <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-6">
+      <p class="text-sm uppercase tracking-wide text-slate-400">Income</p>
+      <p class="mt-2 text-3xl font-semibold text-emerald-300"><%= number_to_currency(@income_total) %></p>
+    </div>
+    <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-6">
+      <p class="text-sm uppercase tracking-wide text-slate-400">Expenses</p>
+      <p class="mt-2 text-3xl font-semibold text-rose-300"><%= number_to_currency(@expense_total) %></p>
+    </div>
+  </div>
+
+  <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-6">
+    <h2 class="mb-4 text-xl font-medium">Cash Flow by Day</h2>
+    <%= line_chart @daily_flow, xtitle: "Date", ytitle: "Amount", points: false %>
+  </div>
+
+  <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-6">
+    <h2 class="mb-4 text-xl font-medium">Expenses by Description</h2>
+    <% if @expenses_by_category.empty? %>
+      <p class="text-slate-400">No expenses found for this period.</p>
+    <% else %>
+      <%= pie_chart @expenses_by_category %>
+    <% end %>
+  </div>
+</section>

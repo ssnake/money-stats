@@ -1,0 +1,16 @@
+<% content_for :title, "Money Stats | Personal Finance Analytics" %>
+
+<section class="relative overflow-hidden rounded-3xl border border-slate-800 bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/70 p-10 md:p-16">
+  <div class="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-emerald-500/20 blur-3xl"></div>
+  <div class="absolute -bottom-20 -left-20 h-64 w-64 rounded-full bg-cyan-500/20 blur-3xl"></div>
+
+  <div class="relative max-w-3xl space-y-6">
+    <p class="text-sm uppercase tracking-[0.35em] text-emerald-300">Money Stats</p>
+    <h1 class="text-4xl font-semibold leading-tight md:text-6xl">See your bank data as clear, visual reports.</h1>
+    <p class="max-w-2xl text-lg text-slate-300">
+      Connect Monobank now. The architecture is adapter-based, so integrations with any bank can be added in the same flow.
+    </p>
+
+    <%= button_to "Continue with Google", user_google_oauth2_omniauth_authorize_path, method: :post, form: { data: { turbo: false } }, class: "inline-flex rounded-lg bg-emerald-400 px-6 py-3 text-base font-semibold text-slate-950 transition hover:bg-emerald-300" %>
+  </div>
+</section>

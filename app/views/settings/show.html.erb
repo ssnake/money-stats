@@ -1,0 +1,26 @@
+<% content_for :title, "Settings | Money Stats" %>
+
+<section class="max-w-2xl space-y-6">
+  <h1 class="text-3xl font-semibold">Settings</h1>
+  <p class="text-slate-300">Connect your bank account. New users must complete this step first.</p>
+
+  <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-6">
+    <h2 class="mb-4 text-xl font-medium">Monobank Integration</h2>
+
+    <%= form_with model: @integration, url: settings_path, method: :patch, class: "space-y-4" do |f| %>
+      <div>
+        <%= f.label :api_token, "Personal API Token", class: "mb-2 block text-sm font-medium text-slate-200" %>
+        <%= f.password_field :api_token, class: "w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3", required: true, autocomplete: "off" %>
+      </div>
+
+      <%= f.submit "Save and Start Sync", class: "rounded-md bg-emerald-500 px-4 py-2 font-medium text-slate-950 hover:bg-emerald-400" %>
+    <% end %>
+
+    <% if @integration.persisted? %>
+      <div class="mt-6 border-t border-slate-800 pt-4">
+        <p class="mb-3 text-sm text-slate-400">Last sync: <%= @integration.last_synced_at || "never" %></p>
+        <%= button_to "Sync now", sync_settings_path, method: :post, class: "rounded-md bg-slate-700 px-4 py-2 text-sm hover:bg-slate-600" %>
+      </div>
+    <% end %>
+  </div>
+</section>

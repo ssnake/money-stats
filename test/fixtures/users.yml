@@ -1,0 +1,11 @@
+one:
+  email: one@example.com
+  encrypted_password: <%= Devise::Encryptor.digest(User, 'password123') %>
+  provider: google_oauth2
+  uid: uid-one
+
+two:
+  email: two@example.com
+  encrypted_password: <%= Devise::Encryptor.digest(User, 'password123') %>
+  provider: google_oauth2
+  uid: uid-two

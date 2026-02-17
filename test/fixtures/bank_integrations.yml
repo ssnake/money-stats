@@ -1,0 +1,13 @@
+one:
+  user: one
+  provider: monobank
+  api_token: token-one
+  account_id: acc1
+  metadata: {}
+
+two:
+  user: two
+  provider: monobank
+  api_token: token-two
+  account_id: acc2
+  metadata: {}

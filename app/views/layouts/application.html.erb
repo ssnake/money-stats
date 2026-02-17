@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Money Stats" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_include_tag "application", "data-turbo-track": "reload", type: "module" %>
+  </head>
+
+  <body class="min-h-screen bg-slate-950 text-slate-100">
+    <div class="mx-auto max-w-7xl px-6 py-6">
+      <header class="mb-8 flex items-center justify-between rounded-2xl border border-slate-800 bg-slate-900/70 px-5 py-4 backdrop-blur-sm">
+        <%= link_to "Money Stats", root_path, class: "text-lg font-semibold tracking-wide" %>
+
+        <% if user_signed_in? %>
+          <nav class="flex items-center gap-4 text-sm">
+            <%= link_to "Dashboard", dashboard_path, class: "hover:text-emerald-300" %>
+            <%= link_to "Reports", reports_path, class: "hover:text-emerald-300" %>
+            <%= link_to "Settings", settings_path, class: "hover:text-emerald-300" %>
+            <%= button_to "Sign out", destroy_user_session_path, method: :delete, class: "rounded-md bg-slate-800 px-3 py-1.5 hover:bg-slate-700" %>
+          </nav>
+        <% else %>
+          <%= button_to "Sign in with Google", user_google_oauth2_omniauth_authorize_path, method: :post, form: { data: { turbo: false } }, class: "rounded-md bg-emerald-500 px-4 py-2 text-sm font-medium text-slate-950 hover:bg-emerald-400" %>
+        <% end %>
+      </header>
+
+      <% if notice.present? %>
+        <p class="mb-4 rounded-lg border border-emerald-500/30 bg-emerald-900/20 px-4 py-3 text-emerald-200"><%= notice %></p>
+      <% end %>
+      <% if alert.present? %>
+        <p class="mb-4 rounded-lg border border-rose-500/30 bg-rose-900/20 px-4 py-3 text-rose-200"><%= alert %></p>
+      <% end %>
+
+      <%= yield %>
+    </div>
+  </body>
+</html>

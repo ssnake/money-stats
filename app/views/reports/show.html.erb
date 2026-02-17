@@ -1,0 +1,36 @@
+<% content_for :title, "Reports | Money Stats" %>
+
+<section class="space-y-6">
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <div>
+      <h1 class="text-3xl font-semibold">Reports</h1>
+      <p class="text-slate-300">Custom period analytics.</p>
+    </div>
+
+    <%= form_with url: reports_path, method: :get, class: "flex flex-wrap items-end gap-3" do |f| %>
+      <div>
+        <%= f.label :from, class: "mb-1 block text-xs uppercase tracking-wide text-slate-400" %>
+        <%= f.date_field :from, value: @from, class: "rounded-md border border-slate-700 bg-slate-900 px-3 py-2" %>
+      </div>
+      <div>
+        <%= f.label :to, class: "mb-1 block text-xs uppercase tracking-wide text-slate-400" %>
+        <%= f.date_field :to, value: @to, class: "rounded-md border border-slate-700 bg-slate-900 px-3 py-2" %>
+      </div>
+      <%= f.submit "Apply", class: "rounded-md bg-emerald-500 px-4 py-2 font-medium text-slate-950 hover:bg-emerald-400" %>
+    <% end %>
+  </div>
+
+  <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-6">
+    <h2 class="mb-4 text-xl font-medium">Income vs Expenses by Day</h2>
+    <%= line_chart [{ name: "Income", data: @daily_income }, { name: "Expenses", data: @daily_expenses }] %>
+  </div>
+
+  <div class="rounded-2xl border border-slate-800 bg-slate-900/80 p-6">
+    <h2 class="mb-4 text-xl font-medium">Expense Categories</h2>
+    <% if @categories.empty? %>
+      <p class="text-slate-400">No expenses in selected period.</p>
+    <% else %>
+      <%= column_chart @categories %>
+    <% end %>
+  </div>
+</section>
